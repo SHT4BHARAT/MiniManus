@@ -18,19 +18,18 @@ export async function POST(req: Request) {
   const task = createTask(prompt.trim());
   patchTask(task.id, (t) => { t.status = "running"; });
 
-  orchestratorAgent(task.prompt, task.id)
-    .then((finalMessage) => {
-      patchTask(task.id, (t) => {
-        t.status = "done";
-        if (!t.reportMarkdown) t.reportMarkdown = finalMessage;
-      });
-    })
-    .catch((e) => {
-      patchTask(task.id, (t) => {
-        t.status = "error";
-        t.error = (e as Error).message;
-      });
+  try {
+    const finalMessage = await orchestratorAgent(task.prompt, task.id);
+    patchTask(task.id, (t) => {
+      t.status = "done";
+      if (!t.reportMarkdown) t.reportMarkdown = finalMessage;
     });
+  } catch (e) {
+    patchTask(task.id, (t) => {
+      t.status = "error";
+      t.error = (e as Error).message;
+    });
+  }
 
   return NextResponse.json({ taskId: task.id });
 }
