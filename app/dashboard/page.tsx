@@ -42,7 +42,7 @@ export default function ResearchDashboardPage() {
         if (data.pdfUrl || data.pdfPath) {
           setPdfGeneratedUrl(data.pdfUrl || data.pdfPath || null)
         }
-        if (data.status === 'completed' || data.status === 'done' || data.status === 'error' || data.status === 'failed') {
+        if (data.status === 'done' || data.status === 'error') {
           stopPolling()
         }
       } catch (err) {
@@ -211,7 +211,7 @@ export default function ResearchDashboardPage() {
               </div>
               <span
                 className={`text-xs font-mono px-3 py-1 rounded-full font-bold uppercase ${
-                  task.status === 'completed' || task.status === 'done'
+                  task.status === 'done'
                     ? 'bg-emerald-500/20 text-emerald-400'
                     : task.status === 'running'
                     ? 'bg-cyan-500/20 text-cyan-400 pulse-dot'
@@ -250,7 +250,7 @@ export default function ResearchDashboardPage() {
             </div>
 
             {/* Display Full Research Report Markdown */}
-            {(task.status === 'completed' || task.status === 'done' || task.reportMarkdown) && (
+            {(task.status === 'done' || task.reportMarkdown) && (
               <div className="pt-4 border-t border-slate-800/80 light-orange:border-orange-100 space-y-4">
                 <div className="flex items-center justify-between">
                   <h4 className="text-sm font-bold text-slate-100 light-orange:text-stone-900 flex items-center gap-2">

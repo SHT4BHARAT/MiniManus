@@ -19,3 +19,7 @@ export interface Task {
   error?: string;
   createdAt: number;
 }
+
+export interface TaskStatusResponse extends Task {
+  pdfUrl?: string;
+}

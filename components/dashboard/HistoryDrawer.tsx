@@ -1,11 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import type { TaskStatus } from '@/lib/types'
 
 interface HistoryItem {
   id: string
   prompt: string
-  status: 'pending' | 'running' | 'completed' | 'failed'
+  status: TaskStatus
   stepCount: number
   hasPdf: boolean
   pdfPath: string | null
@@ -112,7 +113,7 @@ export function HistoryDrawer({ isOpen, onClose, onSelectTask }: HistoryDrawerPr
                 <div className="flex items-center justify-between mb-1.5">
                   <span
                     className={`text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase ${
-                      task.status === 'completed' || task.status === 'done'
+                      task.status === 'done'
                         ? 'bg-emerald-500/20 text-emerald-400'
                         : task.status === 'running'
                         ? 'bg-cyan-500/20 text-cyan-400 pulse-dot'
